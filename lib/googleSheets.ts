@@ -1,6 +1,10 @@
 import { google } from 'googleapis';
 
-const SHEET_ID = process.env.GOOGLE_SHEET_ID!;
+function getSheetId(): string {
+  const id = process.env.GOOGLE_SHEET_ID;
+  if (!id) throw new Error('Missing required environment variable: GOOGLE_SHEET_ID');
+  return id;
+}
 
 function getAuth() {
   const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n');
@@ -18,7 +22,7 @@ export async function getSheetData(sheetName: string): Promise<Record<string, st
     const auth = getAuth();
     const sheets = google.sheets({ version: 'v4', auth });
     const response = await sheets.spreadsheets.values.get({
-      spreadsheetId: SHEET_ID,
+      spreadsheetId: getSheetId(),
       range: `${sheetName}!A:Z`,
     });
     const rows = response.data.values || [];
@@ -41,7 +45,7 @@ export async function appendRow(sheetName: string, row: (string | number | boole
   const auth = getAuth();
   const sheets = google.sheets({ version: 'v4', auth });
   await sheets.spreadsheets.values.append({
-    spreadsheetId: SHEET_ID,
+    spreadsheetId: getSheetId(),
     range: `${sheetName}!A:Z`,
     valueInputOption: 'RAW',
     requestBody: { values: [row] },
@@ -52,7 +56,7 @@ export async function findRowIndex(sheetName: string, id: string): Promise<numbe
   const auth = getAuth();
   const sheets = google.sheets({ version: 'v4', auth });
   const response = await sheets.spreadsheets.values.get({
-    spreadsheetId: SHEET_ID,
+    spreadsheetId: getSheetId(),
     range: `${sheetName}!A:A`,
   });
   const rows = response.data.values || [];
@@ -67,7 +71,7 @@ export async function updateRow(sheetName: string, id: string, row: (string | nu
   const sheets = google.sheets({ version: 'v4', auth });
   const rowNumber = rowIndex + 1; // 1-based
   await sheets.spreadsheets.values.update({
-    spreadsheetId: SHEET_ID,
+    spreadsheetId: getSheetId(),
     range: `${sheetName}!A${rowNumber}:Z${rowNumber}`,
     valueInputOption: 'RAW',
     requestBody: { values: [row] },
@@ -80,14 +84,14 @@ export async function deleteRow(sheetName: string, id: string): Promise<void> {
   const auth = getAuth();
   const sheets = google.sheets({ version: 'v4', auth });
   // Get spreadsheet to find sheet ID
-  const spreadsheet = await sheets.spreadsheets.get({ spreadsheetId: SHEET_ID });
+  const spreadsheet = await sheets.spreadsheets.get({ spreadsheetId: getSheetId() });
   const sheet = spreadsheet.data.sheets?.find(
     (s) => s.properties?.title === sheetName
   );
   if (!sheet) throw new Error(`Sheet ${sheetName} not found`);
   const sheetId = sheet.properties?.sheetId;
   await sheets.spreadsheets.batchUpdate({
-    spreadsheetId: SHEET_ID,
+    spreadsheetId: getSheetId(),
     requestBody: {
       requests: [{
         deleteDimension: {

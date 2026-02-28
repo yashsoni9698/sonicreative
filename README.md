@@ -31,7 +31,7 @@ A full-stack personal-use web application for a freelance graphic designer, usin
 5. Copy the `client_email` and `private_key` from the JSON
 
 ### 3. Google Sheets Setup
-1. Open the Google Sheet: `https://docs.google.com/spreadsheets/d/1ryn6CMP5OpluBr-DxUIwRQJaubTAlpaUo2XH_8bbgMc`
+1. Create a new Google Sheet and note the Sheet ID from the URL (the long alphanumeric string between `/d/` and `/edit`)
 2. Share the sheet with your service account email (Editor access)
 3. Create these tabs with the first row as headers:
 
@@ -46,12 +46,10 @@ A full-stack personal-use web application for a freelance graphic designer, usin
 ### 4. Environment Variables
 Create `.env.local` (or set in Vercel):
 ```env
-GOOGLE_SHEET_ID=1ryn6CMP5OpluBr-DxUIwRQJaubTAlpaUo2XH_8bbgMc
+GOOGLE_SHEET_ID=your_google_sheet_id_here
 GOOGLE_SERVICE_ACCOUNT_EMAIL=your-service-account@your-project-id.iam.gserviceaccount.com
 GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
 ADMIN_PASSWORD=your_chosen_password
-NEXTAUTH_SECRET=any_random_32_char_string
-NEXTAUTH_URL=https://your-vercel-app.vercel.app
 ```
 
 ### 5. Local Development
