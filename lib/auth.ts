@@ -1,11 +1,11 @@
 import { cookies } from 'next/headers';
 
-export function getAuthToken(): string | undefined {
-  const cookieStore = cookies();
+export async function getAuthToken(): Promise<string | undefined> {
+  const cookieStore = await cookies();
   return cookieStore.get('auth_token')?.value;
 }
 
-export function isAuthenticated(): boolean {
-  const token = getAuthToken();
+export async function isAuthenticated(): Promise<boolean> {
+  const token = await getAuthToken();
   return token === process.env.ADMIN_PASSWORD;
 }
