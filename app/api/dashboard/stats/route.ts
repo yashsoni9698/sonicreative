@@ -56,9 +56,11 @@ export async function GET() {
     const partial = works.filter((w) => w.payment_status === 'Partial').length;
 
     // Weekly earnings (last 4 weeks)
+    // Week offset: index 0 = 3 weeks ago, index 3 = current week
     const weeklyEarnings = Array.from({ length: 4 }, (_, i) => {
+      const weeksAgo = 3 - i;
       const weekStart = new Date(now);
-      weekStart.setDate(weekStart.getDate() - (3 - i) * 7);
+      weekStart.setDate(weekStart.getDate() - weeksAgo * 7);
       const weekEnd = addDays(weekStart, 7);
       const weekWorks = works.filter((w) => {
         try {
@@ -86,7 +88,7 @@ export async function GET() {
         { name: 'Partial', value: partial },
       ],
       weeklyEarnings,
-      overdueTasks_list: overdueList,
+      overdueTasksList: overdueList,
     });
   } catch {
     return NextResponse.json({ error: 'Failed to fetch stats' }, { status: 500 });

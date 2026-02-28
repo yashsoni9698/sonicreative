@@ -13,6 +13,8 @@ export function fireNotification(title: string, body: string, id: string) {
   }
 }
 
+const REMINDER_WINDOW_MS = 2 * 60 * 1000; // 2 minutes
+
 export function checkReminders(items: Record<string, string>[], type: string) {
   const now = new Date();
   items.forEach((item) => {
@@ -25,7 +27,7 @@ export function checkReminders(items: Record<string, string>[], type: string) {
       const reminder = new Date(reminderDate);
       reminder.setHours(hours, minutes, 0, 0);
       const diffMs = Math.abs(reminder.getTime() - now.getTime());
-      if (diffMs <= 2 * 60 * 1000) {
+      if (diffMs <= REMINDER_WINDOW_MS) {
         fireNotification(
           `Reminder: ${item.title}`,
           `${type} reminder for ${item.client_name || item.title}`,

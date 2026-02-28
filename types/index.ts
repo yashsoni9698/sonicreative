@@ -64,5 +64,5 @@ export interface DashboardStats {
   todaysTasks: PersonalTask[];
   paymentStatusData: { name: string; value: number }[];
   weeklyEarnings: { week: string; earnings: number; profit: number }[];
-  overdueTasks_list: DesignWork[];
+  overdueTasksList: DesignWork[];
 }

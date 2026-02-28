@@ -47,7 +47,7 @@ A full-stack personal-use web application for a freelance graphic designer, usin
 Create `.env.local` (or set in Vercel):
 ```env
 GOOGLE_SHEET_ID=1ryn6CMP5OpluBr-DxUIwRQJaubTAlpaUo2XH_8bbgMc
-GOOGLE_SERVICE_ACCOUNT_EMAIL=sonicreative@sonicreative.iam.gserviceaccount.com
+GOOGLE_SERVICE_ACCOUNT_EMAIL=your-service-account@your-project-id.iam.gserviceaccount.com
 GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
 ADMIN_PASSWORD=your_chosen_password
 NEXTAUTH_SECRET=any_random_32_char_string

@@ -161,11 +161,11 @@ export default function DashboardPage() {
           {/* Overdue Tasks */}
           <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Overdue Tasks</h2>
-            {stats.overdueTasks_list.length === 0 ? (
+            {stats.overdueTasksList.length === 0 ? (
               <p className="text-gray-400 text-sm">No overdue tasks 🎉</p>
             ) : (
               <ul className="space-y-2">
-                {stats.overdueTasks_list.slice(0, 5).map((w) => (
+                {stats.overdueTasksList.slice(0, 5).map((w) => (
                   <li key={w.id} className="flex items-center justify-between text-sm">
                     <span className="text-gray-700 dark:text-gray-300 truncate">{w.title}</span>
                     <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full ml-2 flex-shrink-0">
